@@ -13,6 +13,7 @@ import {
   Star,
 } from "lucide-react";
 import Link from "next/link";
+import  {OfferCarousel}  from "@/components/OfferCarousel";
 import Navigation from "next/navigation";
 import { LocationSelector } from "@/components/LocationSelector";
 import { ArtistCard } from "@/components/ArtistCard";
@@ -125,7 +126,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* ── Mobile header (hidden on desktop) ── */}
-      <div className="lg:hidden gradient-soft pt-safe">
+      <div className="lg:hidden gradient-soft pt-safe pb-4 rounded-b-3xl">
         <div className="px-5 pt-6 pb-3">
           <div className="flex items-center justify-between mb-4">
             <div>
@@ -145,7 +146,7 @@ export default function HomePage() {
           </div>
           <Link href="/artists" id="home-search-bar">
             <div className="flex items-center gap-3 bg-white rounded-2xl px-4 py-3.5 card-shadow">
-              <Search size={18} className="text-pink-400" />{" "}
+              <Search size={18} className="text-primary-400" />{" "}
               <div className="h-5 bg-gray-200 w-0.5 rounded-full" />
               <span className="text-gray-400 text-sm">{displayText}</span>
             </div>
@@ -153,11 +154,12 @@ export default function HomePage() {
         </div>
 
         {/* Mobile Hero */}
-        <div
+        <OfferCarousel />
+        {/* <div
           className="mx-5 mt-4 rounded-3xl overflow-hidden relative h-40"
           style={{
             background:
-              "linear-gradient(135deg, #f9a8d4 0%, #ec4899 50%, #9d174d 100%)",
+              "linear-gradient(135deg, #f9a8d4 0%, #ec4899 50%, #e51065 100%)",
           }}
         >
           <div
@@ -184,7 +186,7 @@ export default function HomePage() {
             <Link href="/artists">
               <button
                 id="hero-cta-btn"
-                className="bg-white text-pink-600 text-xs font-bold px-4 py-2 rounded-full shadow-md w-fit hover:bg-pink-50 transition-colors"
+                className="bg-white text-primary-600 text-xs font-bold px-4 py-2 rounded-full shadow-md w-fit hover:bg-primary-50 transition-colors"
               >
                 Book Now
               </button>
@@ -197,7 +199,7 @@ export default function HomePage() {
               ))}
             </div>
           </div>
-        </div>
+        </div> */}
       </div>
 
       {/* ── Desktop layout ── */}
@@ -208,20 +210,20 @@ export default function HomePage() {
             {/* Left: hero text */}
             <div className="flex-1">
               <div className="flex items-center gap-2 mb-3">
-                <Sparkles size={16} className="text-pink-500" />
-                <span className="text-xs font-semibold text-pink-500 uppercase tracking-wider">
+                <Sparkles size={16} className="text-primary-500" />
+                <span className="text-xs font-semibold text-primary-500 uppercase tracking-wider">
                   Exclusive Offer
                 </span>
               </div>
               <h1 className="text-4xl font-extrabold text-gray-900 leading-tight mb-3">
                 Discover Beauty
                 <br />
-                <span className="text-pink-500">Near You</span>
+                <span className="text-primary-500">Near You</span>
               </h1>
               <p className="text-gray-500 text-base mb-6">
                 Book top makeup artists, hair stylists, nail artists and luxury
                 salons near you.
-                <span className="font-semibold text-pink-600">
+                <span className="font-semibold text-primary-600">
                   {" "}
                   20% off your first booking!
                 </span>
@@ -246,17 +248,17 @@ export default function HomePage() {
                   {
                     label: "Artists",
                     value: "50+",
-                    icon: <Users size={20} className="text-pink-500" />,
+                    icon: <Users size={20} className="text-primary-500" />,
                   },
                   {
                     label: "Salons",
                     value: "20+",
-                    icon: <Scissors size={20} className="text-pink-500" />,
+                    icon: <Scissors size={20} className="text-primary-500" />,
                   },
                   {
                     label: "Reviews",
                     value: "2K+",
-                    icon: <Star size={20} className="text-pink-500" />,
+                    icon: <Star size={20} className="text-primary-500" />,
                   },
                 ].map((stat) => (
                   <div
@@ -301,7 +303,7 @@ export default function HomePage() {
             <h2 className="text-base font-bold text-gray-900">Services</h2>
             <Link
               href="/artists"
-              className="text-xs text-pink-500 font-semibold flex items-center gap-0.5"
+              className="text-xs text-primary-500 font-semibold flex items-center gap-0.5"
             >
               See all <ChevronRight size={12} />
             </Link>
@@ -349,7 +351,7 @@ export default function HomePage() {
               </div>
               <Link
                 href="/artists"
-                className="text-xs text-pink-500 font-semibold flex items-center gap-0.5"
+                className="text-xs text-primary-500 font-semibold flex items-center gap-0.5"
               >
                 See all <ChevronRight size={12} />
               </Link>
@@ -359,7 +361,7 @@ export default function HomePage() {
               <SkeletonList count={3} variant="artist" />
             ) : nearbyArtists.length === 0 ? (
               <div className="text-center py-8 bg-white rounded-2xl card-shadow">
-                <MapPin size={32} className="text-pink-300 mx-auto mb-2" />
+                <MapPin size={32} className="text-primary-300 mx-auto mb-2" />
                 <p className="text-sm text-gray-500">
                   No artists available in this area
                 </p>
@@ -394,14 +396,14 @@ export default function HomePage() {
           <div className="lg:col-span-2 mt-6 lg:mt-0 px-5 lg:px-0">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <TrendingUp size={16} className="text-pink-500" />
+                <TrendingUp size={16} className="text-primary-500" />
                 <h2 className="text-base font-bold text-gray-900">
                   Top Salons
                 </h2>
               </div>
               <Link
                 href="/salons"
-                className="text-xs text-pink-500 font-semibold flex items-center gap-0.5"
+                className="text-xs text-primary-500 font-semibold flex items-center gap-0.5"
               >
                 See all <ChevronRight size={12} />
               </Link>
@@ -424,17 +426,17 @@ export default function HomePage() {
             {
               label: "Artists",
               value: "50+",
-              icon: <Users size={20} className="text-pink-500" />,
+              icon: <Users size={20} className="text-primary-500" />,
             },
             {
               label: "Salons",
               value: "20+",
-              icon: <Scissors size={20} className="text-pink-500" />,
+              icon: <Scissors size={20} className="text-primary-500" />,
             },
             {
               label: "Reviews",
               value: "2K+",
-              icon: <Star size={20} className="text-pink-500" />,
+              icon: <Star size={20} className="text-primary-500" />,
             },
           ].map((stat) => (
             <div
@@ -458,8 +460,8 @@ export default function HomePage() {
             border: "1px solid #f9a8d4",
           }}
         >
-          <div className="w-12 h-12 rounded-2xl bg-pink-100 flex items-center justify-center shrink-0">
-            <Sparkles size={24} className="text-pink-500" />
+          <div className="w-12 h-12 rounded-2xl bg-primary-100 flex items-center justify-center shrink-0">
+            <Sparkles size={24} className="text-primary-500" />
           </div>
           <div>
             <p className="text-sm font-bold text-gray-800">
@@ -470,7 +472,7 @@ export default function HomePage() {
             </p>
             <button
               id="become-artist-btn"
-              className="mt-2 text-xs bg-pink-500 text-white px-3 py-1.5 rounded-full font-semibold hover:bg-pink-600 transition-colors"
+              className="mt-2 text-xs bg-primary-500 text-white px-3 py-1.5 rounded-full font-semibold hover:bg-primary-600 transition-colors"
             >
               Apply Now
             </button>
@@ -485,7 +487,7 @@ export default function HomePage() {
             </h2>
             <Link
               href="/artists"
-              className="text-sm text-pink-500 font-semibold"
+              className="text-sm text-primary-500 font-semibold"
             >
               Browse all →
             </Link>

@@ -1,0 +1,107 @@
+import { createClient } from '@supabase/supabase-js';
+
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+
+/**
+ * Supabase browser client — safe to use in client components.
+ */
+export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+// ─── Bucket names ────────────────────────────────────────────────────────────
+const BUCKET_ARTISTS = process.env.NEXT_PUBLIC_SUPABASE_STORAGE_BUCKET_ARTISTS ?? 'artist-images';
+const BUCKET_SALONS  = process.env.NEXT_PUBLIC_SUPABASE_STORAGE_BUCKET_SALONS  ?? 'salon-images';
+const BUCKET_AVATARS = process.env.NEXT_PUBLIC_SUPABASE_STORAGE_BUCKET_AVATARS ?? 'avatars';
+
+// ─── Storage helpers ──────────────────────────────────────────────────────────
+
+/**
+ * Get a public URL for an image stored in Supabase Storage.
+ * Falls back to the provided `fallback` URL when Supabase is not configured or
+ * when the file path is empty.
+ *
+ * Usage:
+ *   const url = getStorageUrl('artist-images', 'priya/cover.jpg', fallbackUrl);
+ */
+export function getStorageUrl(
+  bucket: string,
+  path: string,
+  fallback?: string
+): string {
+  if (!supabaseUrl || supabaseUrl.includes('your-project-id') || !path) {
+    return fallback ?? '';
+  }
+  const { data } = supabase.storage.from(bucket).getPublicUrl(path);
+  return data.publicUrl ?? fallback ?? '';
+}
+
+/** Convenience wrappers for each bucket */
+export const getArtistCoverUrl = (path: string, fallback?: string) =>
+  getStorageUrl(BUCKET_ARTISTS, path, fallback);
+
+export const getArtistAvatarUrl = (path: string, fallback?: string) =>
+  getStorageUrl(BUCKET_AVATARS, path, fallback);
+
+export const getSalonImageUrl = (path: string, fallback?: string) =>
+  getStorageUrl(BUCKET_SALONS, path, fallback);
+
+// ─── Database query helpers (Supabase-ready, currently unused) ────────────────
+/**
+ * Fetch all artists from the `artists` table.
+ * When you are ready to switch from mock data, call this instead of importing mockArtists.
+ *
+ * Expected table schema:
+ *   artists (id, name, avatar_path, cover_path, bio, categories, rating,
+ *            total_reviews, experience, latitude, longitude,
+ *            travel_radius_km, price_range, tags, is_verified, is_featured)
+ */
+export async function fetchArtists() {
+  const { data, error } = await supabase
+    .from('artists')
+    .select('*, services(*), reviews(*)')
+    .order('rating', { ascending: false });
+
+  if (error) throw error;
+  return data;
+}
+
+/**
+ * Fetch all salons from the `salons` table.
+ *
+ * Expected table schema:
+ *   salons (id, name, image_path, cover_path, description, address,
+ *           categories, rating, total_reviews, latitude, longitude,
+ *           opening_hours, price_range, tags, is_verified, is_featured)
+ */
+export async function fetchSalons() {
+  const { data, error } = await supabase
+    .from('salons')
+    .select('*, services(*), reviews(*)')
+    .order('rating', { ascending: false });
+
+  if (error) throw error;
+  return data;
+}
+
+/**
+ * Create a booking in the `bookings` table.
+ */
+export async function createBooking(booking: {
+  provider_id: string;
+  provider_type: 'artist' | 'salon';
+  service_id: string;
+  date: string;
+  time: string;
+  address?: string;
+  notes?: string;
+  total: number;
+}) {
+  const { data, error } = await supabase
+    .from('bookings')
+    .insert(booking)
+    .select()
+    .single();
+
+  if (error) throw error;
+  return data;
+}

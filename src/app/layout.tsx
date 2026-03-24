@@ -27,7 +27,7 @@ export default function RootLayout({
     <html lang="en" className={jakarta.variable}>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-        <meta name="theme-color" content="#ec4899" />
+        <meta name="theme-color" content="" />
       </head>
       <body className="bg-gray-50 relative" style={{ fontFamily: "var(--font-jakarta)" }}>
         <AuthProvider>
